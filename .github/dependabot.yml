@@ -25,3 +25,9 @@ updates:
       security:
         applies-to: "security-updates"
         patterns: ["*"]
+
+  - package-ecosystem: "rust-toolchain"
+    directory: "/"
+    multi-ecosystem-group: "maintenance"
+    cooldown:
+      default-days: 7
