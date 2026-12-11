@@ -252,7 +252,7 @@ class VersionPrIdentityTests(unittest.TestCase):
             "--body", f"release-source: {SOURCE}")
         query = self.gh.call_args_list[1].args
         self.assertEqual(query[:2], ("api", "graphql"))
-        self.assertIn("owner=qqrm", query)
+        self.assertIn("owner=qqrm-labs", query)
         self.assertIn("name=rust-switcher-rs", query)
         self.assertIn("number=7", query)
 
