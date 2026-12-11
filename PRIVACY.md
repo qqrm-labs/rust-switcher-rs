@@ -201,7 +201,7 @@ or protection against software with access to your account or process.
 ## Questions and policy updates
 
 For questions about this policy, use the
-[project issue tracker](https://github.com/qqrm/rust-switcher-rs/issues).
+[project issue tracker](https://github.com/qqrm-labs/rust-switcher-rs/issues).
 Issues are public: do not include passwords, private text, or unreviewed
 diagnostic logs. Changes to this policy will be published in this file with
 an updated date and remain visible in the repository history.

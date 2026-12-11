@@ -19,7 +19,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 $applicationName = if ($Application -eq 'brightwheel') { 'BrightWheel' } else { 'RustSwitcher' }
-$repository = if ($Application -eq 'brightwheel') { 'qqrm/brightwheel' } else { 'qqrm/rust-switcher-rs' }
+$repository = if ($Application -eq 'brightwheel') { 'qqrm/brightwheel' } else { 'qqrm-labs/rust-switcher-rs' }
 $parentParameter = if ($Application -eq 'brightwheel') { 'ParentProcessId' } else { 'ParentPid' }
 $packageId = "QQRM.$applicationName"
 $setupName = "$Application-setup.exe"

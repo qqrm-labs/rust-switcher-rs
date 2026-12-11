@@ -71,7 +71,7 @@ function Get-InstalledAssetMetadata($release, [string]$tag) {
     $matchingAssets = @($release.assets | Where-Object { $_.name -ceq 'rust-switcher.exe' })
     if ($matchingAssets.Count -ne 1) { throw 'Expected exactly one installed executable release asset' }
     $asset = $matchingAssets[0]
-    $url = "https://github.com/qqrm/rust-switcher-rs/releases/download/$tag/rust-switcher.exe"
+    $url = "https://github.com/qqrm-labs/rust-switcher-rs/releases/download/$tag/rust-switcher.exe"
     $digest = [string]$asset.digest
     if ([string]$asset.browser_download_url -cne $url -or $digest -cnotmatch '^sha256:[0-9a-f]{64}$' -or
         [long]$asset.size -lt 1024 -or [long]$asset.size -gt 104857600) {
@@ -164,7 +164,7 @@ try {
 
     $current = Read-Version $CurrentVersion
     $headers = @{ 'User-Agent' = 'RustSwitcher-Updater' }
-    $release = Invoke-RestMethod -Uri 'https://api.github.com/repos/qqrm/rust-switcher-rs/releases/latest' -Headers $headers -TimeoutSec 45
+    $release = Invoke-RestMethod -Uri 'https://api.github.com/repos/qqrm-labs/rust-switcher-rs/releases/latest' -Headers $headers -TimeoutSec 45
     if ($release.draft -or $release.prerelease) {
         throw "Latest release is not a stable published release"
     }
@@ -193,7 +193,7 @@ try {
     }
 
     # Never follow a release-provided arbitrary URL; construct the pinned repository URL.
-    $downloadUrl = "https://github.com/qqrm/rust-switcher-rs/releases/download/$tag/$assetName"
+    $downloadUrl = "https://github.com/qqrm-labs/rust-switcher-rs/releases/download/$tag/$assetName"
     if ([string]$asset.browser_download_url -cne $downloadUrl) {
         throw "Unexpected release asset URL"
     }
