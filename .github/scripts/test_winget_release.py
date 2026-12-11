@@ -23,7 +23,7 @@ VERSION = "1.0.26"
 TAG = "v" + VERSION
 PUBLISHED = "2026-11-05T07:33:12Z"
 UPSTREAM_SHA = "b" * 40
-ASSET_URL = f"https://github.com/qqrm/rust-switcher-rs/releases/download/{TAG}/rust-switcher.exe"
+ASSET_URL = f"https://github.com/qqrm-labs/rust-switcher-rs/releases/download/{TAG}/rust-switcher.exe"
 PR_URL = "https://github.com/microsoft/winget-pkgs/pull/999999"
 
 
@@ -113,8 +113,8 @@ class PublicationSandbox:
         parsed = urllib.parse.urlparse(url)
         self.case.assertEqual((parsed.scheme, parsed.netloc), ("https", "api.github.com"))
         if parsed.path in {
-            "/repos/qqrm/rust-switcher-rs/releases/latest",
-            f"/repos/qqrm/rust-switcher-rs/releases/tags/{TAG}",
+            "/repos/qqrm-labs/rust-switcher-rs/releases/latest",
+            f"/repos/qqrm-labs/rust-switcher-rs/releases/tags/{TAG}",
         }:
             return copy.deepcopy(self.latest)
         if parsed.path == f"/repos/microsoft/winget-pkgs/contents/{winget.MANIFEST_ROOT}":
@@ -284,8 +284,8 @@ class ManifestTests(OfflineTestCase):
         locale = files[prefix + ".locale.en-US.yaml"]
         self.assertIn("PackageLocale: en-US\n", locale)
         self.assertIn("ManifestType: defaultLocale\n", locale)
-        self.assertIn(f"LicenseUrl: https://github.com/qqrm/rust-switcher-rs/blob/{TAG}/LICENSE\n", locale)
-        self.assertIn(f"ReleaseNotesUrl: https://github.com/qqrm/rust-switcher-rs/releases/tag/{TAG}\n", locale)
+        self.assertIn(f"LicenseUrl: https://github.com/qqrm-labs/rust-switcher-rs/blob/{TAG}/LICENSE\n", locale)
+        self.assertIn(f"ReleaseNotesUrl: https://github.com/qqrm-labs/rust-switcher-rs/releases/tag/{TAG}\n", locale)
 
     def test_manifest_inputs_cannot_inject_paths_or_yaml(self):
         for version in ("../1.0.26", "1.0.26\nManifestType: other", "1.0.26-rc.1", "1.0.٢٦"):
@@ -348,7 +348,7 @@ class AssetTests(OfflineTestCase):
     def test_api_reads_use_only_the_explicit_test_token(self):
         self.network.return_value = Response(b'{"id": 26}')
         self.network.side_effect = None
-        self.assertEqual(winget.api("https://api.github.com/repos/qqrm/rust-switcher-rs/releases/latest"), {"id": 26})
+        self.assertEqual(winget.api("https://api.github.com/repos/qqrm-labs/rust-switcher-rs/releases/latest"), {"id": 26})
         request = self.network.call_args.args[0]
         self.assertEqual(request.get_header("Authorization"), "Bearer unit-test-only")
 

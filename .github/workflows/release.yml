@@ -181,22 +181,21 @@ jobs:
           persist-credentials: false
           ref: ${{ needs.version-pr.outputs.merged }}
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+        uses: dtolnay/rust-toolchain@be52e43a62bf64eb2a436df752ae83cd2f34e88b # 1.100.1
         with:
-          toolchain: nightly
           components: rustfmt, clippy
       - name: Verify and package without publication credentials
         shell: pwsh
         run: |
-          cargo +nightly fmt --all -- --check
+          cargo fmt --all -- --check
           if ($LASTEXITCODE -ne 0) { throw 'Formatting failed' }
-          cargo +nightly clippy --workspace --all-targets --all-features --locked -- -D warnings
+          cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
           if ($LASTEXITCODE -ne 0) { throw 'Clippy failed' }
-          cargo +nightly test --workspace --all-features --all-targets --locked
+          cargo test --workspace --all-features --all-targets --locked
           if ($LASTEXITCODE -ne 0) { throw 'Tests failed' }
-          cargo +nightly build --release --locked --bin rust-switcher
+          cargo build --release --locked --bin rust-switcher
           if ($LASTEXITCODE -ne 0) { throw 'Release build failed' }
-          cargo +nightly package --workspace --locked
+          cargo package --workspace --locked
           if ($LASTEXITCODE -ne 0) { throw 'Package verification failed' }
           ./scripts/build-installer.ps1
       - name: Verify native Inno process snapshot controls
@@ -267,9 +266,7 @@ jobs:
           persist-credentials: false
           ref: ${{ needs.version-pr.outputs.merged }}
       - name: Install matching Cargo without reusing build caches
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
-        with:
-          toolchain: nightly
+        uses: dtolnay/rust-toolchain@be52e43a62bf64eb2a436df752ae83cd2f34e88b # 1.100.1
       - name: Download this run's verified files by immutable artifact ID
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:

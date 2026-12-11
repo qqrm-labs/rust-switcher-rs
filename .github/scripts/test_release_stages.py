@@ -233,7 +233,7 @@ class VersionPrIdentityTests(unittest.TestCase):
             "gh": patch.object(release, "gh"),
             "command": patch.object(release, "command"),
             "output": patch.object(release, "output"),
-            "environment": patch.dict(os.environ, {"GITHUB_REPOSITORY": "qqrm/rust-switcher-rs"}),
+            "environment": patch.dict(os.environ, {"GITHUB_REPOSITORY": "qqrm-labs/rust-switcher-rs"}),
         }
         for name, patcher in patches.items():
             setattr(self, name, patcher.start())
@@ -247,12 +247,12 @@ class VersionPrIdentityTests(unittest.TestCase):
         self.git.assert_any_call("fetch", "origin", COMMIT)
         self.git.assert_any_call("diff", "--exit-code", self.proposed, COMMIT)
         self.command.assert_called_once_with(
-            "gh", "pr", "merge", "7", "--repo", "qqrm/rust-switcher-rs", "--auto", "--squash",
+            "gh", "pr", "merge", "7", "--repo", "qqrm-labs/rust-switcher-rs", "--auto", "--squash",
             "--match-head-commit", COMMIT, "--subject", f"chore: release {VERSION}",
             "--body", f"release-source: {SOURCE}")
         query = self.gh.call_args_list[1].args
         self.assertEqual(query[:2], ("api", "graphql"))
-        self.assertIn("owner=qqrm", query)
+        self.assertIn("owner=qqrm-labs", query)
         self.assertIn("name=rust-switcher-rs", query)
         self.assertIn("number=7", query)
 
@@ -288,7 +288,7 @@ class VersionPrIdentityTests(unittest.TestCase):
                      {"data": {"repository": {"pullRequest": version_pr_response()["data"]["repository"]["pullRequest"]}}}):
             with self.subTest(data=data), patch.object(release, "gh", return_value=data):
                 with self.assertRaises(ValueError):
-                    release.checked_version_pr("qqrm/rust-switcher-rs", 7, self.branch)
+                    release.checked_version_pr("qqrm-labs/rust-switcher-rs", 7, self.branch)
 
     def test_authenticated_writer_with_wrong_tree_is_still_refused(self):
         self.changed_tree = True

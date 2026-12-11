@@ -23,19 +23,18 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Rust toolchain (nightly)
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+        uses: dtolnay/rust-toolchain@be52e43a62bf64eb2a436df752ae83cd2f34e88b # 1.100.1
         with:
-          toolchain: nightly
           components: rustfmt
       - name: Rust cache
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
       - name: Cargo fmt
-        run: cargo +nightly fmt --all -- --check
+        run: cargo fmt --all -- --check
       - name: Verify locked dependency graph
         shell: bash
         run: |
-          if ! cargo +nightly metadata --locked --format-version 1 > /dev/null; then
-            cargo +nightly update --workspace
+          if ! cargo metadata --locked --format-version 1 > /dev/null; then
+            cargo update --workspace
             git diff -- Cargo.lock
             echo 'Commit the reviewed lockfile update before merging.' >&2
             exit 1
@@ -50,14 +49,13 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Rust toolchain (nightly)
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+        uses: dtolnay/rust-toolchain@be52e43a62bf64eb2a436df752ae83cd2f34e88b # 1.100.1
         with:
-          toolchain: nightly
           components: clippy
       - name: Rust cache
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
       - name: Cargo clippy (core lib/tests only)
-        run: cargo +nightly clippy --lib --tests -- -D warnings
+        run: cargo clippy --lib --tests -- -D warnings
 
   test-lib-tests:
     name: test-lib-tests
@@ -68,9 +66,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Rust toolchain (nightly)
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
-        with:
-          toolchain: nightly
+        uses: dtolnay/rust-toolchain@be52e43a62bf64eb2a436df752ae83cd2f34e88b # 1.100.1
       - name: Rust cache
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
       - name: Install cargo-nextest
@@ -79,7 +75,7 @@ jobs:
           tool: cargo-nextest
           fallback: none
       - name: Cargo test (core lib/tests only)
-        run: cargo +nightly nextest run --lib --tests --locked
+        run: cargo nextest run --lib --tests --locked
 
   windows-full:
     name: windows-full
@@ -91,14 +87,13 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Rust toolchain (nightly)
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+        uses: dtolnay/rust-toolchain@be52e43a62bf64eb2a436df752ae83cd2f34e88b # 1.100.1
         with:
-          toolchain: nightly
           components: rustfmt, clippy
       - name: Rust cache
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
       - name: Cargo fmt --check
-        run: cargo +nightly fmt --check
+        run: cargo fmt --check
       - name: Validate PowerShell helpers and browser transport
         shell: pwsh
         run: |
@@ -120,10 +115,10 @@ jobs:
           ./scripts/e2e/test-browser-cdp.ps1
           ./scripts/e2e/test-browser-outcomes.ps1
       - name: Cargo clippy
-        run: cargo +nightly clippy --all-targets --all-features -- -D warnings
+        run: cargo clippy --all-targets --all-features -- -D warnings
       - name: Cargo build (debug-tracing)
         id: app_build
-        run: cargo +nightly build --features debug-tracing
+        run: cargo build --features debug-tracing
       - name: Install cargo-nextest
         uses: taiki-e/install-action@ab49d3c64680143e184118bed66a46419fc15519
         with:
@@ -139,13 +134,13 @@ jobs:
         env:
           RUST_SWITCHER_HOSTED_E2E: '1'
         run: |
-          cargo +nightly nextest run --locked --no-fail-fast
+          cargo nextest run --locked --no-fail-fast
           if ($LASTEXITCODE -ne 0) { throw 'Windows unit tests failed' }
       - name: Verify the release workflow's parallel test mode
         if: ${{ !cancelled() && steps.app_build.outcome == 'success' }}
         shell: pwsh
         run: |
-          cargo +nightly test --workspace --all-features --all-targets --locked
+          cargo test --workspace --all-features --all-targets --locked
           if ($LASTEXITCODE -ne 0) { throw 'Release-mode unit test isolation failed' }
       - name: Verify multilingual planning
         if: ${{ !cancelled() && steps.layout_fixture.outcome == 'success' }}
@@ -153,7 +148,7 @@ jobs:
         env:
           RUST_SWITCHER_HOSTED_E2E: '1'
         run: |
-          cargo +nightly test --locked --bin rust-switcher native_planner_ -- --ignored --test-threads=1
+          cargo test --locked --bin rust-switcher native_planner_ -- --ignored --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Multilingual planning regressions failed' }
       - name: Compare native tables and live keyboard catalog changes
         if: ${{ !cancelled() && steps.layout_fixture.outcome == 'success' }}
@@ -161,7 +156,7 @@ jobs:
         env:
           RUST_SWITCHER_HOSTED_E2E: '1'
         run: |
-          cargo +nightly test --locked --bin rust-switcher native_public_layout_ -- --ignored --test-threads=1
+          cargo test --locked --bin rust-switcher native_public_layout_ -- --ignored --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Native keyboard tables/catalog regressions failed' }
       - name: Prepare English and Russian desktop fixtures
         shell: pwsh
@@ -172,9 +167,9 @@ jobs:
         id: desktop_build
         shell: pwsh
         run: |
-          cargo +nightly build --locked --bin rust-switcher-debug --features debug-tracing,debug-binary
+          cargo build --locked --bin rust-switcher-debug --features debug-tracing,debug-binary
           if ($LASTEXITCODE -ne 0) { throw 'Debug build failed' }
-          cargo +nightly build --release --locked --bin rust-switcher
+          cargo build --release --locked --bin rust-switcher
           if ($LASTEXITCODE -ne 0) { throw 'Release build failed' }
       - name: Exercise actual applications in the isolated desktop
         timeout-minutes: 5
@@ -212,7 +207,7 @@ jobs:
         env:
           SOURCE_SHA: ${{ github.sha }}
         run: |
-          cargo +nightly package --workspace --locked
+          cargo package --workspace --locked
           if ($LASTEXITCODE -ne 0) { throw 'Verified workspace packaging failed' }
           ./scripts/build-installer.ps1
           $version = python -c "import tomllib; print(tomllib.load(open('Cargo.toml','rb'))['package']['version'])"
@@ -229,7 +224,7 @@ jobs:
         env:
           RUST_SWITCHER_HOSTED_E2E: '1'
         run: |
-          cargo +nightly test --lib ranking::model_cache::tests::hosted_native_model_download_verifies_cache_and_reuses_it_offline --locked -- --ignored --exact --test-threads=1
+          cargo test --lib ranking::model_cache::tests::hosted_native_model_download_verifies_cache_and_reuses_it_offline --locked -- --ignored --exact --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Native model download/cache regression failed' }
 
   updater-live:
@@ -242,14 +237,12 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
-        with:
-          toolchain: nightly
+        uses: dtolnay/rust-toolchain@be52e43a62bf64eb2a436df752ae83cd2f34e88b # 1.100.1
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
       - name: Build native release executable
         id: native_build
-        run: cargo +nightly build --release --locked --bin rust-switcher
+        run: cargo build --release --locked --bin rust-switcher
       - name: Live upgrade from running binary and no-op behavior
         shell: pwsh
         run: ./scripts/e2e/updater-live.ps1 -Application rust-switcher

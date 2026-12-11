@@ -12,7 +12,7 @@ $ProgressPreference = 'SilentlyContinue'
 $PSNativeCommandUseErrorActionPreference = $false
 
 if ($Application -eq 'rust-switcher') {
-    $repository = 'qqrm/rust-switcher-rs'
+    $repository = 'qqrm-labs/rust-switcher-rs'
     $binary = 'rust-switcher.exe'
     $processName = 'rust-switcher'
     $parentParameter = '-ParentPid'

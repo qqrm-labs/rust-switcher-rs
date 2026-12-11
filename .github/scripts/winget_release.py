@@ -16,7 +16,7 @@ import tempfile
 import urllib.parse
 import urllib.request
 
-OWNER = "qqrm"
+OWNER = "qqrm-labs"
 REPO = "rust-switcher-rs"
 WINGET_FORK = "qqrm/winget-pkgs"
 WINGET_UPSTREAM = "microsoft/winget-pkgs"
@@ -209,12 +209,12 @@ PackageVersion: {version}
 PackageLocale: en-US
 Publisher: QQRM
 PublisherUrl: https://github.com/qqrm
-PublisherSupportUrl: https://github.com/qqrm/rust-switcher-rs/issues
-PrivacyUrl: https://github.com/qqrm/rust-switcher-rs/blob/dev/PRIVACY.md
+PublisherSupportUrl: https://github.com/qqrm-labs/rust-switcher-rs/issues
+PrivacyUrl: https://github.com/qqrm-labs/rust-switcher-rs/blob/dev/PRIVACY.md
 PackageName: Rust Switcher
-PackageUrl: https://github.com/qqrm/rust-switcher-rs
+PackageUrl: https://github.com/qqrm-labs/rust-switcher-rs
 License: MIT
-LicenseUrl: https://github.com/qqrm/rust-switcher-rs/blob/v{version}/LICENSE
+LicenseUrl: https://github.com/qqrm-labs/rust-switcher-rs/blob/v{version}/LICENSE
 ShortDescription: Windows 11 keyboard-layout switcher for converting Russian and English text.
 Description: Rust Switcher is a native Windows 11 utility that converts selected text and recently typed words between Russian and English keyboard layouts. It provides configurable hotkeys, optional automatic conversion, a tray icon, settings, and autostart.
 Moniker: rust-switcher
@@ -224,7 +224,7 @@ Tags:
 - russian
 - tray
 - windows
-ReleaseNotesUrl: https://github.com/qqrm/rust-switcher-rs/releases/tag/v{version}
+ReleaseNotesUrl: https://github.com/qqrm-labs/rust-switcher-rs/releases/tag/v{version}
 ManifestType: defaultLocale
 ManifestVersion: {MANIFEST_VERSION}
 """,

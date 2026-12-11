@@ -22,42 +22,41 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+        uses: dtolnay/rust-toolchain@be52e43a62bf64eb2a436df752ae83cd2f34e88b # 1.100.1
         with:
-          toolchain: nightly
           components: rustfmt
       - name: Rust cache
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
       - name: Read installed keyboard tables without changing the active layout
         shell: pwsh
         run: |
-          cargo +nightly test --lib native_layout_library_ --locked -- --nocapture --test-threads=1
+          cargo test --lib native_layout_library_ --locked -- --nocapture --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Native keyboard table loading failed' }
       - name: Decode first characters through native Windows APIs
         shell: pwsh
         run: |
-          $tests = @(cargo +nightly test --locked --bin rust-switcher native_input_ -- --list)
+          $tests = @(cargo test --locked --bin rust-switcher native_input_ -- --list)
           if ($LASTEXITCODE -ne 0) { throw 'Could not enumerate native input tests' }
           if (@($tests | Where-Object { $_ -match '::native_input_.*: test$' }).Count -lt 8) {
             throw 'The native input regression tests were not discovered'
           }
-          cargo +nightly test --locked --bin rust-switcher native_input_ -- --nocapture --test-threads=1
+          cargo test --locked --bin rust-switcher native_input_ -- --nocapture --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Native input regression tests failed' }
       - name: Decode dead keys without consuming another editor's pending accent
         shell: pwsh
         run: |
-          cargo +nightly test --lib native_decoder_ --locked -- --nocapture --test-threads=1
+          cargo test --lib native_decoder_ --locked -- --nocapture --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Native composition isolation regression failed' }
       - name: Keep the first glyph across caret recreation and isolate focus changes
         shell: pwsh
         run: |
-          cargo +nightly test --locked --bin rust-switcher foreground_switch_ -- --nocapture --test-threads=1
+          cargo test --locked --bin rust-switcher foreground_switch_ -- --nocapture --test-threads=1
           if ($LASTEXITCODE -ne 0) { throw 'Editor focus regression tests failed' }
       - name: Report exact formatting changes
         if: always()
         shell: pwsh
         run: |
-          cargo +nightly fmt --all
+          cargo fmt --all
           if ($LASTEXITCODE -ne 0) { throw 'Rustfmt failed' }
           git diff --exit-code
           if ($LASTEXITCODE -ne 0) { throw 'Commit the formatting changes shown above' }
