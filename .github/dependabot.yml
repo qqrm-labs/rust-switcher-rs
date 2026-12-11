@@ -28,6 +28,7 @@ updates:
 
   - package-ecosystem: "rust-toolchain"
     directory: "/"
+    patterns: ["*"]
     multi-ecosystem-group: "maintenance"
     cooldown:
       default-days: 7
