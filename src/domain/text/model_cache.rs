@@ -337,7 +337,8 @@ fn download_model_attempt(spec: &ModelSpec, started: Instant) -> Result<Vec<u8>,
     }
 
     let windows_error = |operation: &str, error: windows::core::Error| {
-        let kind = if error.code() == windows::core::HRESULT::from_win32(ERROR_WINHTTP_TIMEOUT) {
+        let kind = if error.code() == windows::core::WIN32_ERROR(ERROR_WINHTTP_TIMEOUT).to_hresult()
+        {
             io::ErrorKind::TimedOut
         } else {
             io::ErrorKind::Other

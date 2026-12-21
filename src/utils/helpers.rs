@@ -14,7 +14,7 @@ use windows::{
             },
         },
     },
-    core::{Error, HRESULT, PCWSTR},
+    core::{Error, PCWSTR},
 };
 
 use crate::app_identity;
@@ -36,7 +36,7 @@ pub const fn ws_i32(base: WINDOW_STYLE, extra: i32) -> WINDOW_STYLE {
 /// value into an `Error` makes it easier to propagate failures from
 /// leaf functions up the call chain.
 pub fn last_error() -> Error {
-    Error::from_hresult(HRESULT::from_win32(unsafe { GetLastError() }.0))
+    Error::from_hresult(unsafe { GetLastError() }.to_hresult())
 }
 
 /// Extract the low 16 bits from a 32‑bit packed parameter.
