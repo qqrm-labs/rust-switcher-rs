@@ -3,7 +3,6 @@ use windows::{
         Foundation::{ERROR_HOTKEY_NOT_REGISTERED, HWND},
         UI::Input::KeyboardAndMouse::{HOT_KEY_MODIFIERS, RegisterHotKey, UnregisterHotKey},
     },
-    core::HRESULT,
 };
 
 use crate::config;
@@ -48,7 +47,7 @@ pub fn action_from_id(id: i32) -> Option<HotkeyAction> {
 
 fn unregister_one_quiet(hwnd: HWND, id: i32) -> windows::core::Result<()> {
     if let Err(e) = unsafe { UnregisterHotKey(Some(hwnd), id) }
-        && e.code() != HRESULT::from_win32(ERROR_HOTKEY_NOT_REGISTERED.0)
+        && e.code() != ERROR_HOTKEY_NOT_REGISTERED.to_hresult()
     {
         return Err(e);
     }

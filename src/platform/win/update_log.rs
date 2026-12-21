@@ -26,7 +26,7 @@ use windows::{
             WindowsAndMessaging::{MB_ICONERROR, MB_OK, MessageBoxW, SW_SHOWNORMAL},
         },
     },
-    core::{HRESULT, PCWSTR, PWSTR, w},
+    core::{PCWSTR, PWSTR, w},
 };
 
 static OPENING: AtomicBool = AtomicBool::new(false);
@@ -100,7 +100,7 @@ fn open_path(hwnd: HWND, path: &Path) -> io::Result<()> {
             &raw mut length,
         )
     };
-    if association == HRESULT::from_win32(ERROR_NO_ASSOCIATION.0) {
+    if association == ERROR_NO_ASSOCIATION.to_hresult() {
         return open_notepad(path);
     }
     let file: Vec<u16> = path.as_os_str().encode_wide().chain(Some(0)).collect();
@@ -115,7 +115,7 @@ fn open_path(hwnd: HWND, path: &Path) -> io::Result<()> {
     };
     match unsafe { ShellExecuteExW(&raw mut execute) } {
         Ok(()) => Ok(()),
-        Err(error) if error.code() == HRESULT::from_win32(ERROR_NO_ASSOCIATION.0) => {
+        Err(error) if error.code() == ERROR_NO_ASSOCIATION.to_hresult() => {
             // The association may have disappeared after the probe.
             open_notepad(path)
         }

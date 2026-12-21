@@ -47,8 +47,8 @@ required-features = ["debug-binary"]
 
 
 [target.'cfg(windows)'.dependencies]
-windows-core = "0.100"
-windows = { version = "0.62", features = [
+windows-core = "0.101"
+windows = { version = "0.101", features = [
     "Win32_Foundation",
     "Win32_Globalization",
     "Win32_Networking_WinHttp",
@@ -83,7 +83,7 @@ windows = { version = "0.62", features = [
 embed-resource = "3.0"
 
 [target.'cfg(windows)'.build-dependencies]
-windows = { version = "0.62", features = ["Win32_System_SystemServices"] }
+windows = { version = "0.101", features = ["Win32_System_SystemServices"] }
 
 [profile.release]
 opt-level = "z"

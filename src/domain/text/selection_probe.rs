@@ -292,7 +292,7 @@ fn read_automation_text(range: &IUIAutomationTextRange, max_chars: usize) -> win
     // accepting a truncated supplementary-character selection as complete.
     let limit = max_chars.saturating_mul(2).saturating_add(1);
     let limit = i32::try_from(limit).unwrap_or(i32::MAX);
-    Ok(unsafe { range.GetText(limit) }?.to_string())
+    Ok(unsafe { range.GetText(limit) }?.display().to_string())
 }
 
 fn same_native_selection(selection: &CapturedSelection) -> bool {
