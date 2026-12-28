@@ -1,5 +1,5 @@
 [toolchain]
 # Dated nightly so the pin is reproducible and Dependabot can bump it.
-channel = "nightly-2026-12-10"
+channel = "nightly-2026-12-28"
 components = ["rustfmt", "clippy"]
 targets = ["x86_64-pc-windows-msvc"]
